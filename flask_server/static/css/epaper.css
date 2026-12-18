@@ -1,0 +1,767 @@
+/* ==========================================================================
+   FLOOD MONITOR & RAIN SENSOR — Monochrome E-Paper Box Design System
+   Strict Black & White palette, sharp rectangular box containers,
+   modern minimalist corporate hierarchy, zero rounded cards, zero color hues.
+   ========================================================================== */
+
+:root {
+  --paper-bg: #f5f5f5;
+  --box-bg: #ffffff;
+  --box-subtle: #fafafa;
+  --ink: #000000;
+  --ink-secondary: #333333;
+  --ink-muted: #666666;
+  --border-strong: #000000;
+  --border-mid: #bdbdbd;
+  --border-light: #e0e0e0;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  line-height: 1.5;
+  padding: 28px 20px 44px;
+  min-height: 100vh;
+}
+
+/* Outer E-Paper Sheet Frame */
+.epaper-frame {
+  max-width: 1160px;
+  margin: 0 auto;
+  background-color: var(--box-bg);
+  border: 2px solid var(--border-strong);
+}
+
+/* Crisp Line Icons */
+.icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==========================================================================
+   TOP CORPORATE MASTHEAD / HEADER BOX
+   ========================================================================== */
+.masthead-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  border-bottom: 2px solid var(--border-strong);
+  background-color: var(--box-bg);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ink);
+  color: var(--box-bg);
+  flex-shrink: 0;
+}
+
+.brand-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-left: 1px solid var(--border-light);
+}
+
+/* Rectangular Status Boxes & Action Buttons */
+.status-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--box-bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--border-strong);
+  background-color: transparent;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-box.online .status-indicator {
+  background-color: var(--ink);
+}
+
+.status-box.offline {
+  background-color: var(--box-subtle);
+  color: var(--ink-secondary);
+  border-style: dashed;
+}
+
+.btn-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--box-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.btn-box:hover {
+  background-color: var(--ink);
+  color: var(--box-bg);
+}
+
+.btn-box.active {
+  background-color: var(--ink);
+  color: var(--box-bg);
+}
+
+/* ==========================================================================
+   SYSTEM ALERT BANNER BOX
+   ========================================================================== */
+.banner-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 2px solid var(--border-strong);
+  background-color: var(--box-bg);
+}
+
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.banner-icon-box {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.banner-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  margin-bottom: 4px;
+}
+
+.banner-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.banner-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Monochrome E-Paper Alert States */
+.banner-box.SAFE {
+  background-color: var(--box-bg);
+  color: var(--ink);
+}
+
+.banner-box.WARNING {
+  background-color: var(--box-subtle);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffffff,
+    #ffffff 10px,
+    #f0f0f0 10px,
+    #f0f0f0 20px
+  );
+  color: var(--ink);
+  border-left: 8px solid var(--ink);
+}
+
+.banner-box.DANGER {
+  background-color: var(--ink);
+  color: var(--box-bg);
+}
+
+.banner-box.DANGER .banner-sub {
+  color: #d4d4d4;
+}
+
+/* Hardware LED Mirror Boxes */
+.leds-group {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid currentColor;
+  background-color: var(--box-bg);
+  color: var(--ink);
+}
+
+.banner-box.DANGER .leds-group {
+  background-color: var(--ink);
+  color: var(--box-bg);
+  border-color: var(--box-bg);
+}
+
+.led-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-right: 1px solid currentColor;
+}
+
+.led-box:last-child {
+  border-right: none;
+}
+
+.led-square {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  background-color: transparent;
+  display: inline-block;
+  position: relative;
+}
+
+.led-square.active {
+  background-color: currentColor;
+}
+
+.led-box.active-item {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MAIN BOXED TELEMETRY GRID
+   ========================================================================== */
+.workspace-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: var(--box-bg);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.box {
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--box-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-strong);
+  background-color: var(--box-subtle);
+}
+
+.box-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.box-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 2px 6px;
+  border: 1px solid var(--border-mid);
+  background-color: var(--box-bg);
+}
+
+.box-content {
+  padding: 20px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-primary {
+  font-family: var(--font-mono);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-meta-list {
+  margin-top: 16px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.meta-label {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* E-Paper Graduated Column Gauge (Water Level) */
+.water-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.gauge-column-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.gauge-box {
+  width: 44px;
+  height: 126px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--box-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Threshold Reference Ticks Inside Gauge */
+.gauge-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--ink-muted);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gauge-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background-color: var(--ink);
+  transition: height 0.25s linear;
+  z-index: 1;
+}
+
+/* E-Paper Halftone / Hatch Pattern Differentiation for Gauge */
+.gauge-fill.SAFE {
+  background-color: var(--ink);
+  opacity: 0.85;
+}
+
+.gauge-fill.WARNING {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #000000,
+    #000000 4px,
+    #ffffff 4px,
+    #ffffff 7px
+  );
+  border-top: 2px solid var(--ink);
+}
+
+.gauge-fill.DANGER {
+  background-color: var(--ink);
+}
+
+.gauge-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  padding: 1px 0;
+}
+
+.water-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Rain Sensor Monochrome State Box */
+.state-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.state-strip.inverted {
+  background-color: var(--ink);
+  color: var(--box-bg);
+}
+
+/* Monochrome RF Signal Bars */
+.rf-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.signal-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+  padding-bottom: 2px;
+}
+
+.sig-bar {
+  width: 5px;
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+}
+
+.sig-bar.b1 { height: 6px; }
+.sig-bar.b2 { height: 11px; }
+.sig-bar.b3 { height: 16px; }
+.sig-bar.b4 { height: 22px; }
+
+.sig-bar.active {
+  background-color: var(--ink);
+}
+
+/* ==========================================================================
+   CHART BOX (MONOCHROME HYDROGRAPH)
+   ========================================================================== */
+.chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-line-solid {
+  width: 18px;
+  height: 2px;
+  background-color: var(--ink);
+  display: inline-block;
+}
+
+.legend-line-dashed {
+  width: 18px;
+  height: 0;
+  border-top: 1.5px dashed var(--ink);
+  display: inline-block;
+}
+
+.legend-line-dotted {
+  width: 18px;
+  height: 0;
+  border-top: 1.5px dotted var(--ink-muted);
+  display: inline-block;
+}
+
+.canvas-box {
+  border: 1px solid var(--border-light);
+  padding: 10px;
+  background-color: var(--box-bg);
+}
+
+canvas#trend-chart {
+  width: 100%;
+  height: 230px;
+  display: block;
+}
+
+/* ==========================================================================
+   TELEMETRY LOG TABLE BOX
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 310px;
+  overflow-y: auto;
+}
+
+table.epaper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+table.epaper-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--box-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+table.epaper-table tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+table.epaper-table tbody tr:hover {
+  background-color: var(--box-subtle);
+}
+
+table.epaper-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Rectangular Black & White Status Badges */
+.badge-box {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  background-color: var(--box-bg);
+  color: var(--ink);
+}
+
+.badge-box.SAFE {
+  background-color: var(--box-bg);
+  color: var(--ink);
+}
+
+.badge-box.WARNING {
+  background-color: var(--box-subtle);
+  border-width: 1.5px;
+  border-style: double;
+  border-width: 3px;
+  padding: 1px 7px;
+}
+
+.badge-box.DANGER {
+  background-color: var(--ink);
+  color: var(--box-bg);
+}
+
+/* ==========================================================================
+   FOOTER BAR BOX
+   ========================================================================== */
+.footer-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-top: 1.5px solid var(--border-strong);
+  background-color: var(--box-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-controls {
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .brand-block,
+  .header-controls,
+  .banner-box,
+  .workspace-body,
+  .footer-box {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .leds-group {
+    width: 100%;
+  }
+
+  .led-box {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    padding: 0;
+  }
+  .btn-box {
+    display: none;
+  }
+}

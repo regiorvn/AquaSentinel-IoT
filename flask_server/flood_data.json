@@ -1,0 +1,1152 @@
+[
+  {
+    "timestamp": "2026-12-02T20:10:20+08:00",
+    "node": "FD1",
+    "seq": 1,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:23+08:00",
+    "node": "FD1",
+    "seq": 2,
+    "distance_cm": 99.5,
+    "water_level_cm": 100.5,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -47.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:24+08:00",
+    "node": "FD1",
+    "seq": 3,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -41.0
+  },
+  {
+    "timestamp": "2026-12-02T20:10:27+08:00",
+    "node": "FD1",
+    "seq": 4,
+    "distance_cm": 138.7,
+    "water_level_cm": 61.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.0
+  },
+  {
+    "timestamp": "2026-12-02T20:10:29+08:00",
+    "node": "FD1",
+    "seq": 5,
+    "distance_cm": 20.3,
+    "water_level_cm": 179.7,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:30+08:00",
+    "node": "FD1",
+    "seq": 6,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -40.0
+  },
+  {
+    "timestamp": "2026-12-02T20:10:32+08:00",
+    "node": "FD1",
+    "seq": 7,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:34+08:00",
+    "node": "FD1",
+    "seq": 8,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -44.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:36+08:00",
+    "node": "FD1",
+    "seq": 9,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -44.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:39+08:00",
+    "node": "FD1",
+    "seq": 10,
+    "distance_cm": 20.4,
+    "water_level_cm": 179.6,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -69.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:40+08:00",
+    "node": "FD1",
+    "seq": 11,
+    "distance_cm": 167.5,
+    "water_level_cm": 32.5,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -58.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:42+08:00",
+    "node": "FD1",
+    "seq": 12,
+    "distance_cm": 143.8,
+    "water_level_cm": 56.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -65.0
+  },
+  {
+    "timestamp": "2026-12-02T20:10:46+08:00",
+    "node": "FD1",
+    "seq": 14,
+    "distance_cm": 166.9,
+    "water_level_cm": 33.1,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -75.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:48+08:00",
+    "node": "FD1",
+    "seq": 15,
+    "distance_cm": 134.2,
+    "water_level_cm": 65.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -65.0
+  },
+  {
+    "timestamp": "2026-12-02T20:10:52+08:00",
+    "node": "FD1",
+    "seq": 17,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -44.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:54+08:00",
+    "node": "FD1",
+    "seq": 18,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -44.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:56+08:00",
+    "node": "FD1",
+    "seq": 19,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -42.5
+  },
+  {
+    "timestamp": "2026-12-02T20:10:59+08:00",
+    "node": "FD1",
+    "seq": 20,
+    "distance_cm": 47.4,
+    "water_level_cm": 152.6,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:00+08:00",
+    "node": "FD1",
+    "seq": 21,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -44.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:02+08:00",
+    "node": "FD1",
+    "seq": 22,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -43.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:04+08:00",
+    "node": "FD1",
+    "seq": 23,
+    "distance_cm": 139.8,
+    "water_level_cm": 60.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -44.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:06+08:00",
+    "node": "FD1",
+    "seq": 24,
+    "distance_cm": 139.8,
+    "water_level_cm": 60.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -43.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:08+08:00",
+    "node": "FD1",
+    "seq": 25,
+    "distance_cm": 139.8,
+    "water_level_cm": 60.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -43.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:10+08:00",
+    "node": "FD1",
+    "seq": 26,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:12+08:00",
+    "node": "FD1",
+    "seq": 27,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -40.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:15+08:00",
+    "node": "FD1",
+    "seq": 28,
+    "distance_cm": 71.7,
+    "water_level_cm": 128.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:17+08:00",
+    "node": "FD1",
+    "seq": 29,
+    "distance_cm": 72.7,
+    "water_level_cm": 127.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -43.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:18+08:00",
+    "node": "FD1",
+    "seq": 30,
+    "distance_cm": 139.5,
+    "water_level_cm": 60.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:20+08:00",
+    "node": "FD1",
+    "seq": 31,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:22+08:00",
+    "node": "FD1",
+    "seq": 32,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -42.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:24+08:00",
+    "node": "FD1",
+    "seq": 33,
+    "distance_cm": 139.8,
+    "water_level_cm": 60.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -43.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:26+08:00",
+    "node": "FD1",
+    "seq": 34,
+    "distance_cm": 139.8,
+    "water_level_cm": 60.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -43.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:28+08:00",
+    "node": "FD1",
+    "seq": 35,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:30+08:00",
+    "node": "FD1",
+    "seq": 36,
+    "distance_cm": 139.7,
+    "water_level_cm": 60.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:32+08:00",
+    "node": "FD1",
+    "seq": 37,
+    "distance_cm": 140.4,
+    "water_level_cm": 59.6,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:34+08:00",
+    "node": "FD1",
+    "seq": 38,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:36+08:00",
+    "node": "FD1",
+    "seq": 39,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:38+08:00",
+    "node": "FD1",
+    "seq": 40,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:40+08:00",
+    "node": "FD1",
+    "seq": 41,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:42+08:00",
+    "node": "FD1",
+    "seq": 42,
+    "distance_cm": 140.6,
+    "water_level_cm": 59.4,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:44+08:00",
+    "node": "FD1",
+    "seq": 43,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:46+08:00",
+    "node": "FD1",
+    "seq": 44,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:48+08:00",
+    "node": "FD1",
+    "seq": 45,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:50+08:00",
+    "node": "FD1",
+    "seq": 46,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:52+08:00",
+    "node": "FD1",
+    "seq": 47,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:54+08:00",
+    "node": "FD1",
+    "seq": 48,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -42.0
+  },
+  {
+    "timestamp": "2026-12-02T20:11:56+08:00",
+    "node": "FD1",
+    "seq": 49,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:11:58+08:00",
+    "node": "FD1",
+    "seq": 50,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:00+08:00",
+    "node": "FD1",
+    "seq": 51,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:02+08:00",
+    "node": "FD1",
+    "seq": 52,
+    "distance_cm": 140.6,
+    "water_level_cm": 59.4,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:04+08:00",
+    "node": "FD1",
+    "seq": 53,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:06+08:00",
+    "node": "FD1",
+    "seq": 54,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:08+08:00",
+    "node": "FD1",
+    "seq": 55,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -41.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:10+08:00",
+    "node": "FD1",
+    "seq": 56,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:12+08:00",
+    "node": "FD1",
+    "seq": 57,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:14+08:00",
+    "node": "FD1",
+    "seq": 58,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:16+08:00",
+    "node": "FD1",
+    "seq": 59,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:18+08:00",
+    "node": "FD1",
+    "seq": 60,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:22+08:00",
+    "node": "FD1",
+    "seq": 62,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -41.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:24+08:00",
+    "node": "FD1",
+    "seq": 63,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -40.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:26+08:00",
+    "node": "FD1",
+    "seq": 64,
+    "distance_cm": 140.2,
+    "water_level_cm": 59.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -39.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:28+08:00",
+    "node": "FD1",
+    "seq": 65,
+    "distance_cm": 140.3,
+    "water_level_cm": 59.7,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:30+08:00",
+    "node": "FD1",
+    "seq": 66,
+    "distance_cm": 150.7,
+    "water_level_cm": 49.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -35.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:32+08:00",
+    "node": "FD1",
+    "seq": 67,
+    "distance_cm": 150.7,
+    "water_level_cm": 49.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -35.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:34+08:00",
+    "node": "FD1",
+    "seq": 68,
+    "distance_cm": 150.7,
+    "water_level_cm": 49.3,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -35.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:36+08:00",
+    "node": "FD1",
+    "seq": 69,
+    "distance_cm": 151.0,
+    "water_level_cm": 49.0,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:38+08:00",
+    "node": "FD1",
+    "seq": 70,
+    "distance_cm": 151.4,
+    "water_level_cm": 48.6,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:40+08:00",
+    "node": "FD1",
+    "seq": 71,
+    "distance_cm": 151.0,
+    "water_level_cm": 49.0,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:42+08:00",
+    "node": "FD1",
+    "seq": 72,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:44+08:00",
+    "node": "FD1",
+    "seq": 73,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:46+08:00",
+    "node": "FD1",
+    "seq": 74,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:48+08:00",
+    "node": "FD1",
+    "seq": 75,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:50+08:00",
+    "node": "FD1",
+    "seq": 76,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:12:52+08:00",
+    "node": "FD1",
+    "seq": 77,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:54+08:00",
+    "node": "FD1",
+    "seq": 78,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:56+08:00",
+    "node": "FD1",
+    "seq": 79,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:12:58+08:00",
+    "node": "FD1",
+    "seq": 80,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:00+08:00",
+    "node": "FD1",
+    "seq": 81,
+    "distance_cm": 151.4,
+    "water_level_cm": 48.6,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:02+08:00",
+    "node": "FD1",
+    "seq": 82,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:04+08:00",
+    "node": "FD1",
+    "seq": 83,
+    "distance_cm": 151.4,
+    "water_level_cm": 48.6,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:06+08:00",
+    "node": "FD1",
+    "seq": 84,
+    "distance_cm": 151.1,
+    "water_level_cm": 48.9,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:08+08:00",
+    "node": "FD1",
+    "seq": 85,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:10+08:00",
+    "node": "FD1",
+    "seq": 86,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -36.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:12+08:00",
+    "node": "FD1",
+    "seq": 87,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:14+08:00",
+    "node": "FD1",
+    "seq": 88,
+    "distance_cm": 151.5,
+    "water_level_cm": 48.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -36.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:17+08:00",
+    "node": "FD1",
+    "seq": 89,
+    "distance_cm": 94.5,
+    "water_level_cm": 105.5,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -36.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:19+08:00",
+    "node": "FD1",
+    "seq": 90,
+    "distance_cm": 94.5,
+    "water_level_cm": 105.5,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -36.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:21+08:00",
+    "node": "FD1",
+    "seq": 91,
+    "distance_cm": 94.6,
+    "water_level_cm": 105.4,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:23+08:00",
+    "node": "FD1",
+    "seq": 92,
+    "distance_cm": 94.7,
+    "water_level_cm": 105.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -35.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:24+08:00",
+    "node": "FD1",
+    "seq": 93,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -34.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:27+08:00",
+    "node": "FD1",
+    "seq": 94,
+    "distance_cm": 95.3,
+    "water_level_cm": 104.7,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:29+08:00",
+    "node": "FD1",
+    "seq": 95,
+    "distance_cm": 95.7,
+    "water_level_cm": 104.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -36.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:31+08:00",
+    "node": "FD1",
+    "seq": 96,
+    "distance_cm": 95.9,
+    "water_level_cm": 104.1,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:33+08:00",
+    "node": "FD1",
+    "seq": 97,
+    "distance_cm": 95.7,
+    "water_level_cm": 104.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:35+08:00",
+    "node": "FD1",
+    "seq": 98,
+    "distance_cm": 96.0,
+    "water_level_cm": 104.0,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:37+08:00",
+    "node": "FD1",
+    "seq": 99,
+    "distance_cm": 97.7,
+    "water_level_cm": 102.3,
+    "is_raining": false,
+    "status": "DANGER",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:38+08:00",
+    "node": "FD1",
+    "seq": 100,
+    "distance_cm": 150.9,
+    "water_level_cm": 49.1,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:40+08:00",
+    "node": "FD1",
+    "seq": 101,
+    "distance_cm": 150.5,
+    "water_level_cm": 49.5,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:42+08:00",
+    "node": "FD1",
+    "seq": 102,
+    "distance_cm": 151.4,
+    "water_level_cm": 48.6,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:44+08:00",
+    "node": "FD1",
+    "seq": 103,
+    "distance_cm": 151.8,
+    "water_level_cm": 48.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:46+08:00",
+    "node": "FD1",
+    "seq": 104,
+    "distance_cm": 151.8,
+    "water_level_cm": 48.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:48+08:00",
+    "node": "FD1",
+    "seq": 105,
+    "distance_cm": 151.8,
+    "water_level_cm": 48.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:50+08:00",
+    "node": "FD1",
+    "seq": 106,
+    "distance_cm": 151.8,
+    "water_level_cm": 48.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:52+08:00",
+    "node": "FD1",
+    "seq": 107,
+    "distance_cm": 151.8,
+    "water_level_cm": 48.2,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:54+08:00",
+    "node": "FD1",
+    "seq": 108,
+    "distance_cm": 152.2,
+    "water_level_cm": 47.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.0
+  },
+  {
+    "timestamp": "2026-12-02T20:13:56+08:00",
+    "node": "FD1",
+    "seq": 109,
+    "distance_cm": 182.5,
+    "water_level_cm": 17.5,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:13:58+08:00",
+    "node": "FD1",
+    "seq": 110,
+    "distance_cm": 152.2,
+    "water_level_cm": 47.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:14:00+08:00",
+    "node": "FD1",
+    "seq": 111,
+    "distance_cm": 152.2,
+    "water_level_cm": 47.8,
+    "is_raining": false,
+    "status": "WARNING",
+    "rssi_dbm": -38.5
+  },
+  {
+    "timestamp": "2026-12-02T20:14:02+08:00",
+    "node": "FD1",
+    "seq": 112,
+    "distance_cm": 183.0,
+    "water_level_cm": 17.0,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:14:04+08:00",
+    "node": "FD1",
+    "seq": 113,
+    "distance_cm": 182.6,
+    "water_level_cm": 17.4,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -37.5
+  },
+  {
+    "timestamp": "2026-12-02T20:14:06+08:00",
+    "node": "FD1",
+    "seq": 114,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -37.0
+  },
+  {
+    "timestamp": "2026-12-02T20:14:08+08:00",
+    "node": "FD1",
+    "seq": 115,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-02T20:14:10+08:00",
+    "node": "FD1",
+    "seq": 116,
+    "distance_cm": null,
+    "water_level_cm": null,
+    "is_raining": false,
+    "status": "SAFE",
+    "rssi_dbm": -39.5
+  },
+  {
+    "timestamp": "2026-12-03T11:08:01+08:00",
+    "node": "FD1-DEMO",
+    "seq": 1,
+    "distance_cm": 130.0,
+    "water_level_cm": 70.0,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -66.5
+  },
+  {
+    "timestamp": "2026-12-03T11:08:03+08:00",
+    "node": "FD1-DEMO",
+    "seq": 2,
+    "distance_cm": 119.3,
+    "water_level_cm": 80.7,
+    "is_raining": true,
+    "status": "WARNING",
+    "rssi_dbm": -67.9
+  }
+]

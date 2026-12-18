@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flood Monitor &amp; Rain Sensor — E-Paper Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/epaper.css') }}" />
+</head>
+<body>
+  <div class="epaper-frame">
+    <!-- ==================================================================
+         CORPORATE MINIMALIST MASTHEAD BOX
+         ================================================================== -->
+    <header class="masthead-box">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <path d="M3 14c2.5-1.5 4.5-1.5 7 0s4.5 1.5 7 0 2.5-1.5 4-0.8"></path>
+            <path d="M3 18c2.5-1.5 4.5-1.5 7 0s4.5 1.5 7 0 2.5-1.5 4-0.8"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-eyebrow">433.92 MHz CC1101 Base Station</div>
+          <h1 class="brand-title">Flood Monitor &amp; Rain Sensor</h1>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="rx-pill" class="status-box offline">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="rx-text">Receiver: Connecting...</span>
+        </div>
+
+        <div id="node-pill" class="status-box offline">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="node-text">Field Node: Waiting</span>
+        </div>
+
+        <button id="sound-btn" type="button" class="btn-box" onclick="toggleSound()">
+          <svg id="sound-icon" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="sound-label">Alarm: Off</span>
+        </button>
+
+        <a class="btn-box" href="/api/export.csv">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4H3v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export CSV</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================================================================
+         SYSTEM ALERT BANNER BOX & HARDWARE LED MIRROR
+         ================================================================== -->
+    <section id="status-banner" class="banner-box" aria-live="polite">
+      <div class="banner-left">
+        <div class="banner-icon-box" aria-hidden="true">
+          <svg id="banner-icon" class="icon icon-lg" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span id="banner-tag" class="banner-tag">STANDBY</span>
+          <div id="banner-title" class="banner-title">Waiting for Telemetry...</div>
+          <div id="banner-sub" class="banner-sub">Listening on 433.92 MHz CC1101 receiver</div>
+        </div>
+      </div>
+
+      <div class="leds-group" aria-label="Hardware Status LEDs">
+        <div id="led1-wrap" class="led-box">
+          <span id="led1" class="led-square"></span>
+          <span>LED 1 · Safe</span>
+        </div>
+        <div id="led2-wrap" class="led-box">
+          <span id="led2" class="led-square"></span>
+          <span>LED 2 · Warn</span>
+        </div>
+        <div id="led3-wrap" class="led-box">
+          <span id="led3" class="led-square"></span>
+          <span>LED 3 · Danger</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         MAIN WORKSPACE BODY (BOX CONTAINERS ONLY)
+         ================================================================== -->
+    <main class="workspace-body">
+      <!-- 3-Column Sensor Telemetry Boxes -->
+      <div class="metrics-grid">
+        <!-- BOX 1: WATER LEVEL -->
+        <section class="box">
+          <div class="box-header">
+            <div class="box-title-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18"></rect>
+                <line x1="4" y1="9" x2="9" y2="9"></line>
+                <line x1="4" y1="13" x2="11" y2="13"></line>
+                <line x1="4" y1="17" x2="9" y2="17"></line>
+              </svg>
+              <h2 class="box-title">Water Level</h2>
+            </div>
+            <span class="box-code">JSN-SR04T</span>
+          </div>
+
+          <div class="box-content">
+            <div class="water-layout">
+              <div class="gauge-column-wrap" aria-hidden="true">
+                <div class="gauge-box">
+                  <div
+                    class="gauge-tick"
+                    style="bottom: {{ (config.water_danger_cm / config.mount_height_cm) * 100 }}%;"
+                    title="Danger Threshold"
+                  ></div>
+                  <div
+                    class="gauge-tick"
+                    style="bottom: {{ (config.water_warn_cm / config.mount_height_cm) * 100 }}%;"
+                    title="Warning Threshold"
+                  ></div>
+                  <div id="tank-fill" class="gauge-fill"></div>
+                </div>
+                <div class="gauge-scale">
+                  <span>{{ config.mount_height_cm | int }}</span>
+                  <span>{{ (config.mount_height_cm / 2) | int }}</span>
+                  <span>0</span>
+                </div>
+              </div>
+
+              <div class="water-details">
+                <div>
+                  <div id="water-val" class="metric-primary">-- cm</div>
+                  <div id="water-pct" class="state-strip">0% Basin Capacity</div>
+                </div>
+
+                <div class="metric-meta-list">
+                  <div class="meta-row">
+                    <span class="meta-label">Sensor Clearance</span>
+                    <span id="dist-val" class="meta-value">-- cm</span>
+                  </div>
+                  <div class="meta-row">
+                    <span class="meta-label">Warn / Danger</span>
+                    <span class="meta-value">{{ config.water_warn_cm }} / {{ config.water_danger_cm }} cm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOX 2: RAIN / WATER SENSOR -->
+        <section class="box">
+          <div class="box-header">
+            <div class="box-title-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+              <h2 class="box-title">Rain Sensor</h2>
+            </div>
+            <span class="box-code">LM393</span>
+          </div>
+
+          <div class="box-content">
+            <div>
+              <div id="rain-val" class="metric-primary">--</div>
+              <div id="rain-strip" class="state-strip">Awaiting Signal</div>
+            </div>
+
+            <div class="metric-meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Digital Output (D0)</span>
+                <span id="rain-d0" class="meta-value">WAITING</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Pad Condition</span>
+                <span id="rain-state" class="meta-value">No telemetry</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOX 3: 433MHZ RF LINK -->
+        <section class="box">
+          <div class="box-header">
+            <div class="box-title-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <h2 class="box-title">433MHz RF Link</h2>
+            </div>
+            <span class="box-code">CC1101</span>
+          </div>
+
+          <div class="box-content">
+            <div class="rf-top">
+              <div>
+                <div id="rssi-val" class="metric-primary">-- dBm</div>
+                <div id="rf-quality" class="state-strip">Link Standby</div>
+              </div>
+              <div class="signal-bars" aria-hidden="true">
+                <span id="sig-1" class="sig-bar b1"></span>
+                <span id="sig-2" class="sig-bar b2"></span>
+                <span id="sig-3" class="sig-bar b3"></span>
+                <span id="sig-4" class="sig-bar b4"></span>
+              </div>
+            </div>
+
+            <div class="metric-meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Packet Sequence</span>
+                <span id="seq-val" class="meta-value">#--</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Last Received</span>
+                <span id="time-val" class="meta-value">--</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- LIVE TREND HYDROGRAPH BOX -->
+      <section class="box">
+        <div class="box-header">
+          <div class="box-title-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <h2 class="box-title">Live Water Level Trend (Last 60 Readings)</h2>
+          </div>
+          <span id="sample-count" class="box-code">0 SAMPLES</span>
+        </div>
+
+        <div class="box-content">
+          <div class="chart-toolbar">
+            <div class="chart-legend">
+              <span class="legend-item">
+                <i class="legend-line-solid"></i>Water Level (cm)
+              </span>
+              <span class="legend-item">
+                <i class="legend-line-dotted"></i>Warn ({{ config.water_warn_cm }} cm)
+              </span>
+              <span class="legend-item">
+                <i class="legend-line-dashed"></i>Danger ({{ config.water_danger_cm }} cm)
+              </span>
+            </div>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="trend-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECENT TELEMETRY LOG BOX -->
+      <section class="box">
+        <div class="box-header">
+          <div class="box-title-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="3" y1="15" x2="21" y2="15"></line>
+              <line x1="9" y1="9" x2="9" y2="21"></line>
+            </svg>
+            <h2 class="box-title">Recent Telemetry Log</h2>
+          </div>
+          <span class="box-code">LATEST 20 PACKETS</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="epaper-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Node</th>
+                <th>Seq</th>
+                <th>Water (cm)</th>
+                <th>Dist (cm)</th>
+                <th>Rain</th>
+                <th>RSSI</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="log-body">
+              <tr>
+                <td colspan="8">Waiting for incoming telemetry frames...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         MINIMALIST FOOTER BOX
+         ================================================================== -->
+    <footer class="footer-box">
+      <span>MONOCHROME E-PAPER INTERFACE · YD-RP2040 + ARDUINO NANO + FLASK</span>
+      <span id="poll-clock">POLL INTERVAL: 2.0S</span>
+    </footer>
+  </div>
+
+  <script>
+    const MOUNT_HEIGHT = {{ config.mount_height_cm }};
+    const WARN_CM = {{ config.water_warn_cm }};
+    const DANGER_CM = {{ config.water_danger_cm }};
+
+    let soundEnabled = false;
+    let audioCtx = null;
+    let cachedReadings = [];
+
+    const ICON_SOUND_OFF = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    `;
+
+    const ICON_SOUND_ON = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    `;
+
+    const BANNER_ICONS = {
+      SAFE: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>`,
+      WARNING: `<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>`,
+      DANGER: `<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>`
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-btn");
+      const label = document.getElementById("sound-label");
+      const icon = document.getElementById("sound-icon");
+
+      label.textContent = soundEnabled ? "Alarm: On" : "Alarm: Off";
+      icon.innerHTML = soundEnabled ? ICON_SOUND_ON : ICON_SOUND_OFF;
+      btn.classList.toggle("active", soundEnabled);
+
+      if (soundEnabled && !audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playDangerBeep() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.08;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.18);
+    }
+
+    function formatShortTime(isoStr) {
+      if (!isoStr) return "--";
+      const tIdx = isoStr.indexOf("T");
+      if (tIdx !== -1) {
+        return isoStr.slice(tIdx + 1, tIdx + 9);
+      }
+      return isoStr;
+    }
+
+    function updateSignalBars(rssi) {
+      let level = 0;
+      let label = "No Signal";
+      if (rssi !== null && rssi !== undefined) {
+        if (rssi >= -60) { level = 4; label = "Strong Link"; }
+        else if (rssi >= -72) { level = 3; label = "Good Link"; }
+        else if (rssi >= -85) { level = 2; label = "Fair Link"; }
+        else { level = 1; label = "Weak Link"; }
+      }
+      document.getElementById("rf-quality").textContent = label;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`sig-${i}`).classList.toggle("active", i <= level);
+      }
+    }
+
+    function drawChart(readings) {
+      const canvas = document.getElementById("trend-chart");
+      if (!canvas) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const cssW = Math.max(300, Math.floor(rect.width));
+      const cssH = 230;
+
+      if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+        canvas.width = cssW * dpr;
+        canvas.height = cssH * dpr;
+      }
+
+      const ctx = canvas.getContext("2d");
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const pad = { top: 14, right: 16, bottom: 26, left: 44 };
+      const plotW = cssW - pad.left - pad.right;
+      const plotH = cssH - pad.top - pad.bottom;
+      const maxY = Math.max(120, MOUNT_HEIGHT);
+
+      // Monochrome horizontal reference grid
+      ctx.strokeStyle = "#e5e5e5";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#555555";
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.setLineDash([]);
+
+      for (let i = 0; i <= 4; i++) {
+        const y = Math.round(pad.top + (plotH * i) / 4) + 0.5;
+        const val = Math.round(maxY * (1 - i / 4));
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(cssW - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(String(val), 6, y + 4);
+      }
+
+      // Frame border for plot area
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad.left + 0.5, pad.top + 0.5, plotW - 1, plotH - 1);
+
+      // Warning threshold line (dotted monochrome)
+      const warnY = pad.top + plotH * (1 - Math.min(WARN_CM, maxY) / maxY);
+      ctx.save();
+      ctx.strokeStyle = "#666666";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, warnY);
+      ctx.lineTo(cssW - pad.right, warnY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Danger threshold line (dashed monochrome)
+      const dangerY = pad.top + plotH * (1 - Math.min(DANGER_CM, maxY) / maxY);
+      ctx.save();
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, dangerY);
+      ctx.lineTo(cssW - pad.right, dangerY);
+      ctx.stroke();
+      ctx.restore();
+
+      if (!readings || readings.length < 2) {
+        ctx.fillStyle = "#666666";
+        ctx.fillText("Collecting telemetry samples...", pad.left + 14, pad.top + plotH / 2);
+        ctx.restore();
+        return;
+      }
+
+      const points = [];
+      readings.forEach((r, idx) => {
+        const v = r.water_level_cm;
+        if (v === null || v === undefined) return;
+        const x = pad.left + (idx / (readings.length - 1)) * plotW;
+        const y = pad.top + plotH * (1 - Math.min(Math.max(0, v), maxY) / maxY);
+        points.push({ x, y });
+      });
+
+      if (points.length >= 2) {
+        // Subtle monochrome paper shading under curve
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, pad.top + plotH);
+        points.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.lineTo(points[points.length - 1].x, pad.top + plotH);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+        ctx.fill();
+
+        // Crisp black ink line
+        ctx.beginPath();
+        points.forEach((pt, i) => {
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Latest point square marker
+        const last = points[points.length - 1];
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(last.x - 3.5, last.y - 3.5, 7, 7);
+      }
+
+      // X-axis first and last timestamps
+      const firstTs = formatShortTime(readings[0].timestamp);
+      const lastTs = formatShortTime(readings[readings.length - 1].timestamp);
+      ctx.fillStyle = "#555555";
+      ctx.fillText(firstTs, pad.left, cssH - 6);
+      const lastLabelW = ctx.measureText(lastTs).width;
+      ctx.fillText(lastTs, cssW - pad.right - lastLabelW, cssH - 6);
+
+      ctx.restore();
+    }
+
+    async function refresh() {
+      try {
+        const [latestRes, histRes] = await Promise.all([
+          fetch("/api/latest"),
+          fetch("/api/history?limit=60")
+        ]);
+        const latestData = await latestRes.json();
+        const histData = await histRes.json();
+
+        const rx = latestData.receiver;
+        const rxPill = document.getElementById("rx-pill");
+        document.getElementById("rx-text").textContent = rx.connected
+          ? `Receiver: ${rx.port}`
+          : `Receiver: ${rx.last_error ? "Disconnected" : "Offline"}`;
+        rxPill.className = "status-box " + (rx.connected ? "online" : "offline");
+        rxPill.title = rx.last_error || "";
+
+        const nodePill = document.getElementById("node-pill");
+        document.getElementById("node-text").textContent = latestData.node_online
+          ? "Field Node: Online"
+          : "Field Node: Offline";
+        nodePill.className = "status-box " + (latestData.node_online ? "online" : "offline");
+
+        const r = latestData.reading;
+        if (r) {
+          const status = r.status || "SAFE";
+          const banner = document.getElementById("status-banner");
+          banner.className = "banner-box " + status;
+
+          document.getElementById("banner-tag").textContent = `STATUS · ${status}`;
+          document.getElementById("banner-title").textContent =
+            status === "DANGER" ? "Flood Danger Alert — Critical Water Level" :
+            status === "WARNING" ? "Warning — Rising Water / Rain Detected" :
+            "Normal — Safe Water Level";
+          document.getElementById("banner-sub").textContent =
+            `Node ${r.node} · Packet #${r.seq ?? "--"} · Updated ${r.timestamp}`;
+          document.getElementById("banner-icon").innerHTML =
+            BANNER_ICONS[status] || BANNER_ICONS.SAFE;
+
+          // Hardware LED mirror boxes
+          document.getElementById("led1").className = "led-square" + (status === "SAFE" ? " active" : "");
+          document.getElementById("led2").className = "led-square" + (status === "WARNING" ? " active" : "");
+          document.getElementById("led3").className = "led-square" + (status === "DANGER" ? " active" : "");
+
+          document.getElementById("led1-wrap").className = "led-box" + (status === "SAFE" ? " active-item" : "");
+          document.getElementById("led2-wrap").className = "led-box" + (status === "WARNING" ? " active-item" : "");
+          document.getElementById("led3-wrap").className = "led-box" + (status === "DANGER" ? " active-item" : "");
+
+          // Water Level Box
+          const waterTxt = r.water_level_cm !== null ? `${r.water_level_cm.toFixed(1)} cm` : "ERR";
+          const distTxt = r.distance_cm !== null ? `${r.distance_cm.toFixed(1)} cm` : "--";
+          document.getElementById("water-val").textContent = waterTxt;
+          document.getElementById("dist-val").textContent = distTxt;
+
+          const pct = r.water_level_cm !== null
+            ? Math.min(100, Math.max(0, (r.water_level_cm / MOUNT_HEIGHT) * 100))
+            : 0;
+          document.getElementById("water-pct").textContent = `${Math.round(pct)}% Basin Capacity`;
+          document.getElementById("water-pct").className =
+            "state-strip" + (status === "DANGER" ? " inverted" : "");
+
+          const tankFill = document.getElementById("tank-fill");
+          tankFill.style.height = `${pct}%`;
+          tankFill.className = "gauge-fill " + status;
+
+          // Rain Sensor Box (Strictly Black & White)
+          document.getElementById("rain-val").textContent = r.is_raining ? "RAINING" : "DRY";
+          const rainStrip = document.getElementById("rain-strip");
+          rainStrip.textContent = r.is_raining ? "Precipitation Active" : "Surface Clear";
+          rainStrip.className = "state-strip" + (r.is_raining ? " inverted" : "");
+
+          document.getElementById("rain-d0").textContent = r.is_raining ? "LOW (0)" : "HIGH (1)";
+          document.getElementById("rain-state").textContent = r.is_raining
+            ? "Water detected on pad"
+            : "Sensor pad dry";
+
+          // 433MHz RF Box
+          document.getElementById("rssi-val").textContent =
+            r.rssi_dbm !== null ? `${r.rssi_dbm} dBm` : "-- dBm";
+          document.getElementById("seq-val").textContent = `#${r.seq ?? "--"}`;
+          document.getElementById("time-val").textContent = formatShortTime(r.timestamp);
+          updateSignalBars(r.rssi_dbm);
+
+          if (status === "DANGER") playDangerBeep();
+        }
+
+        const readings = histData.readings || [];
+        cachedReadings = readings;
+        document.getElementById("sample-count").textContent = `${readings.length} SAMPLES`;
+        drawChart(readings);
+
+        const tbody = document.getElementById("log-body");
+        if (readings.length > 0) {
+          tbody.innerHTML = readings.slice().reverse().slice(0, 20).map(item => `
+            <tr>
+              <td>${item.timestamp}</td>
+              <td>${item.node}</td>
+              <td>#${item.seq ?? "-"}</td>
+              <td>${item.water_level_cm !== null ? item.water_level_cm.toFixed(1) : "ERR"}</td>
+              <td>${item.distance_cm !== null ? item.distance_cm.toFixed(1) : "ERR"}</td>
+              <td>${item.is_raining ? "RAINING" : "DRY"}</td>
+              <td>${item.rssi_dbm !== null ? item.rssi_dbm + " dBm" : "-"}</td>
+              <td><span class="badge-box ${item.status}">${item.status}</span></td>
+            </tr>
+          `).join("");
+        }
+      } catch (err) {
+        console.error("Refresh failed:", err);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (cachedReadings.length > 0) drawChart(cachedReadings);
+    });
+
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
